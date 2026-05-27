@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>合規免費人才媒合 Dry Run</title>
+    <link
+      rel="icon"
+      href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="%230b1f3a"/><path d="M18 33h28M31 19v28" stroke="%232f80ff" stroke-width="6" stroke-linecap="round"/></svg>'
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#matchboard" aria-label="MatchSafe 合規媒合台首頁">
+          <span class="brand-mark">M</span>
+          <span>
+            <strong>MatchSafe</strong>
+            <small>候選人控制的免費媒合</small>
+          </span>
+        </a>
+
+        <nav class="topnav" aria-label="主要區塊">
+          <a href="#candidate-control">控制台</a>
+          <a href="#matchboard">工作台</a>
+          <a href="#compliance">法遵</a>
+        </nav>
+
+        <div class="mode-pill" id="modePill">等候名單模式</div>
+      </header>
+
+      <main>
+        <section class="command-center" id="matchboard" aria-labelledby="pageTitle">
+          <div class="page-heading">
+            <p class="eyebrow">求職者免費・聯絡資料遮蔽・雙方同意才交換</p>
+            <h1 id="pageTitle">不是獵頭，是雙方同意的人才媒合</h1>
+            <p class="lead">
+              這個 dry run 把主控權放回求職者手上。顧問只看合規狀態、適配分數與同意節點，不在未授權前揭露履歷聯絡方式。
+            </p>
+          </div>
+
+          <div class="status-grid" aria-label="法遵狀態列">
+            <article class="status-card strong">
+              <span>法遵狀態列</span>
+              <strong>未填許可證字號</strong>
+              <p>未取證前只做等候名單與需求整理，不執行正式推介。</p>
+            </article>
+            <article class="status-card">
+              <span>求職者政策</span>
+              <strong>全程 0 元</strong>
+              <p>不收登記費、介紹費、服務費，也不以其他名目收費。</p>
+            </article>
+            <article class="status-card">
+              <span>資料控制</span>
+              <strong>預設匿名</strong>
+              <p>Email 與電話在求職者、企業雙方同意後才顯示。</p>
+            </article>
+          </div>
+
+          <div class="workspace-grid">
+            <section class="panel candidate-panel" id="candidate-control" aria-labelledby="candidatePanelTitle">
+              <div class="panel-heading">
+                <span class="panel-icon">01</span>
+                <div>
+                  <p class="panel-kicker">Candidate First</p>
+                  <h2 id="candidatePanelTitle">求職者控制台</h2>
+                </div>
+              </div>
+
+              <div class="control-stack">
+                <div class="control-item active">
+                  <span>同意媒合</span>
+                  <strong>可由求職者啟用或暫停</strong>
+                </div>
+                <div class="control-item">
+                  <span>履歷揭露</span>
+                  <strong>只顯示技能、年資、期待條件</strong>
+                </div>
+                <div class="control-item">
+                  <span>聯絡交換</span>
+                  <strong>雙方同意後才開啟</strong>
+                </div>
+              </div>
+
+              <div class="privacy-ledger">
+                <div>
+                  <span>個資告知</span>
+                  <strong>已列入流程</strong>
+                </div>
+                <div>
+                  <span>求職者收費</span>
+                  <strong>NT$0</strong>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel match-panel" aria-labelledby="matchPanelTitle">
+              <div class="panel-heading split">
+                <div>
+                  <span class="panel-icon">02</span>
+                  <div>
+                    <p class="panel-kicker">Internal Tool</p>
+                    <h2 id="matchPanelTitle">媒合工作台</h2>
+                  </div>
+                </div>
+                <span class="result-count" id="resultCount">0 人</span>
+              </div>
+
+              <div class="workbench-controls" aria-labelledby="jobPanelTitle">
+                <h3 id="jobPanelTitle">企業需求檢核</h3>
+
+                <label for="jobSelect">職缺</label>
+                <select id="jobSelect">
+                  <option value="people">Senior People Operations Partner</option>
+                  <option value="frontend">Frontend Product Engineer</option>
+                  <option value="sales">B2B Sales Lead</option>
+                </select>
+
+                <div class="field-row">
+                  <label for="licenseInput">許可證字號</label>
+                  <input id="licenseInput" type="text" placeholder="例：北市就服字第0000號" />
+                </div>
+
+                <div class="split-fields">
+                  <div class="field-row">
+                    <label for="salaryMin">薪資下限</label>
+                    <input id="salaryMin" type="number" min="0" step="1000" />
+                  </div>
+                  <div class="field-row">
+                    <label for="salaryMax">薪資上限</label>
+                    <input id="salaryMax" type="number" min="0" step="1000" />
+                  </div>
+                </div>
+
+                <button class="primary-button" id="rerankButton" type="button">重新媒合</button>
+              </div>
+
+              <div class="job-summary" id="jobSummary"></div>
+              <div class="candidate-list" id="candidateList"></div>
+            </section>
+
+            <aside class="panel compliance-rail" aria-labelledby="railTitle">
+              <div class="panel-heading">
+                <span class="panel-icon">03</span>
+                <div>
+                  <p class="panel-kicker">Guardrails</p>
+                  <h2 id="railTitle">法遵狀態列</h2>
+                </div>
+              </div>
+
+              <div class="rail-list">
+                <div><span>許可</span><strong>正式媒合前必填</strong></div>
+                <div><span>個資</span><strong>先告知再蒐集</strong></div>
+                <div><span>薪資</span><strong>職缺條件需揭露</strong></div>
+                <div><span>聯絡</span><strong>雙方同意才開啟</strong></div>
+              </div>
+
+              <div class="signal-board" aria-hidden="true">
+                <span class="signal s1"></span>
+                <span class="signal s2"></span>
+                <span class="signal s3"></span>
+                <span class="signal s4"></span>
+                <span class="signal s5"></span>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="forms-section" id="forms" aria-labelledby="formsTitle">
+          <div class="section-heading">
+            <p class="eyebrow">Dry Run Intake</p>
+            <h2 id="formsTitle">等候名單與需求輸入</h2>
+          </div>
+
+          <div class="form-grid">
+            <form class="panel intake-form" id="candidateForm">
+              <div class="panel-heading">
+                <span class="panel-icon">求</span>
+                <div>
+                  <p class="panel-kicker">Profile Control</p>
+                  <h3>求職者資料</h3>
+                </div>
+              </div>
+              <label for="candidateName">姓名</label>
+              <input id="candidateName" name="candidateName" type="text" value="Ming" />
+
+              <label for="candidateSkills">技能</label>
+              <input
+                id="candidateSkills"
+                name="candidateSkills"
+                type="text"
+                value="HRBP, recruiting, labor law"
+              />
+
+              <label class="checkline">
+                <input id="candidateConsent" name="candidateConsent" type="checkbox" />
+                <span>我已閱讀個資告知，並同意進入 dry run 媒合。</span>
+              </label>
+
+              <button class="secondary-button" type="submit">加入求職者清單</button>
+              <p class="form-note" id="candidateMessage" role="status"></p>
+            </form>
+
+            <form class="panel intake-form" id="employerForm">
+              <div class="panel-heading">
+                <span class="panel-icon">企</span>
+                <div>
+                  <p class="panel-kicker">Job Disclosure</p>
+                  <h3>企業需求</h3>
+                </div>
+              </div>
+              <label for="companyName">公司名稱</label>
+              <input id="companyName" name="companyName" type="text" value="Northstar Labs" />
+
+              <label for="jobDisclosure">工作內容與條件</label>
+              <textarea id="jobDisclosure" name="jobDisclosure" rows="4">
+台北混合辦公，週一至週五，月薪 90,000 至 130,000，負責招募策略、勞動法令與組織流程。</textarea
+              >
+
+              <label class="checkline">
+                <input id="employerDisclosure" name="employerDisclosure" type="checkbox" checked />
+                <span>我確認職缺條件已揭露，且未要求非就業所需資料。</span>
+              </label>
+
+              <button class="secondary-button" type="submit">送出企業需求</button>
+              <p class="form-note" id="employerMessage" role="status"></p>
+            </form>
+          </div>
+        </section>
+
+        <section class="compliance-section" id="compliance" aria-labelledby="complianceTitle">
+          <div class="section-heading">
+            <p class="eyebrow">Legal Guardrails</p>
+            <h2 id="complianceTitle">上線前檢核</h2>
+          </div>
+
+          <div class="compliance-grid">
+            <article class="panel legal-card">
+              <span>01</span>
+              <h3>就服許可</h3>
+              <p>若執行推介、媒合或受企業委任招募，正式營運前需取得私立就業服務機構許可。</p>
+            </article>
+            <article class="panel legal-card">
+              <span>02</span>
+              <h3>個資告知</h3>
+              <p>履歷蒐集前需告知目的、類別、期間、對象與權利行使方式。</p>
+            </article>
+            <article class="panel legal-card">
+              <span>03</span>
+              <h3>求職者免費</h3>
+              <p>流程內不向求職者收取登記費、介紹費、服務費或任何名目費用。</p>
+            </article>
+            <article class="panel legal-card">
+              <span>04</span>
+              <h3>職缺真實</h3>
+              <p>薪資、工時、地點、福利與工作內容需可查核，避免不實廣告與歧視條件。</p>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <nav class="mobile-dock" aria-label="手機快速導覽">
+        <a href="#candidate-control">控制</a>
+        <a href="#matchboard">媒合</a>
+        <a href="#forms">加入</a>
+        <a href="#compliance">法遵</a>
+      </nav>
+    </div>
+
+    <script type="module" src="./app.mjs"></script>
+  </body>
+</html>
